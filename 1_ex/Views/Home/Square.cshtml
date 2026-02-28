@@ -1,0 +1,11 @@
+@model int
+
+@{
+    ViewData["Title"] = "Square";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Square Calculator</h1>
+    <p class="lead">The square of @Model is: <strong>@(Model * Model)</strong></p>
+    <a asp-action="Index" class="btn btn-primary">Back to Home</a>
+</div>
