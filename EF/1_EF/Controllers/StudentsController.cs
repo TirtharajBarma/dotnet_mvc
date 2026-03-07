@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EF.Data;
 using EF.Models;
+using System.Text;
 
 namespace EF.Controllers
 {
@@ -152,6 +153,31 @@ namespace EF.Controllers
         private bool StudentExists(int id)
         {
             return _context.Students.Any(e => e.Id == id);
+        }
+
+        public IActionResult All()
+        {
+            var students = _context.Students.ToList();
+            StringBuilder sb = new StringBuilder();
+
+            foreach (var s in students)
+            {
+                sb.Append($"{s.Id} - {s.Name} - {s.Age} - {s.Course} <br>");
+            }
+
+            return Content(sb.ToString(), "text/html");
+        }
+
+
+        //Students/Details/1
+        public IActionResult Details(int id)
+        {
+            var s = _context.Students.Find(id);
+
+            if (s == null)
+                return Content("Student not found");
+
+            return Content($"{s.Id} - {s.Name} - {s.Age} - {s.Course}");
         }
     }
 }

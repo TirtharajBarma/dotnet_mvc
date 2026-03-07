@@ -1,0 +1,63 @@
+﻿@model List<pagination.Models.CollegeMaster>
+
+@{
+    ViewData["Title"] = "College Master";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+}
+
+<h2 class="mb-4">College Master</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>DOB</th>
+            <th>Pincode</th>
+            <th>Address</th>
+            <th>Gender</th>
+            <th>M1</th>
+            <th>M2</th>
+            <th>M3</th>
+            <th>M4</th>
+            <th>Grade</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Photo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.id</td>
+                <td>@s.name</td>
+                <td>@s.Dob</td>
+                <td>@s.pincode</td>
+                <td>@s.address</td>
+                <td>@s.gender</td>
+                <td>@s.m1</td>
+                <td>@s.m2</td>
+                <td>@s.m3</td>
+                <td>@s.m4</td>
+                <td>@s.grade</td>
+                <td>@s.phoneNo</td>
+                <td>@s.department</td>
+                <td>@s.photo</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination Controls -->
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <li class="page-item @(i == currentPage ? "active" : "")">
+                <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
